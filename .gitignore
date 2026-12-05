@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+*.app/
+录制文件/
+.env
+.env.*
