@@ -1,0 +1,7 @@
+{
+  "name": "quan-live-recorder",
+  "productName": "直播录制",
+  "version": "1.0.0",
+  "main": "main.js",
+  "private": true
+}

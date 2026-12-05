@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+  <title>枫下直播录制台</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="titlebar">
+    <span class="brand-mark" aria-hidden="true">✦</span><span>枫下农场</span>
+    <button class="top-button" id="root-folder" type="button"><span class="folder-icon" aria-hidden="true"></span>打开录制文件夹</button>
+  </header>
+  <main>
+    <div class="opening">
+      <h1>枫下直播录制台</h1>
+      <span class="overall" id="overall" role="status"><i aria-hidden="true"></i><span id="overall-text">待录制</span></span>
+    </div>
+    <div class="workspace">
+      <figure class="scene" id="scene" data-active="false">
+        <div class="scene-art">
+          <img class="landscape" src="农场素材/maple-farm.jpg" alt="枫下农场的秋日枫树和溪边">
+          <img class="guitarist" src="农场素材/guitar.webp" alt="抱着吉他的圈圈">
+          <img class="dog dog-resting" src="农场素材/dog-resting.webp" alt="趴在圈圈脚边的小嘻">
+          <img class="dog dog-sitting" src="农场素材/dog-sitting.webp" alt="在圈圈身边坐起来的小嘻">
+        </div>
+        <figcaption id="scene-caption">圈圈和小嘻在枫树下等开播。</figcaption>
+      </figure>
+      <div class="rooms" id="rooms"></div>
+    </div>
+    <aside class="notes" aria-label="使用提示">
+      <span class="note-icon" aria-hidden="true">i</span>
+      <div><strong>录制文件保存在本机</strong><p>每场独立保存录像、弹幕和数据。将录像与「时间线.jsonl」一起交给 AI，按录像时间定位。网页暂未提供的指标显示「—」。</p></div>
+    </aside>
+    <p class="alert" id="global-alert" role="alert" hidden></p>
+  </main>
+  <template id="room-template">
+    <section class="room">
+      <div class="room-heading">
+        <div class="platform-icon" aria-hidden="true"></div>
+        <div class="platform-name"><h2></h2><p class="room-title">尚未打开直播间</p></div>
+        <div class="room-status"><i></i><span>未连接</span></div>
+      </div>
+      <div class="link-row">
+        <form autocomplete="off">
+          <label class="sr-only">直播间链接</label>
+          <input type="text" spellcheck="false" required><button class="secondary" type="submit">打开</button>
+        </form>
+        <button class="secondary show" type="button" disabled>查看直播间</button>
+      </div>
+      <div class="readings">
+        <div><span>在线人数</span><b data-metric="online">—</b></div>
+        <div><span>点赞</span><b data-metric="likes">—</b></div>
+        <div><span>累计观看</span><b data-metric="views">—</b></div>
+      </div>
+      <div class="chat">
+        <div class="chat-header"><span>已采集弹幕</span><b class="count">0</b></div>
+        <p class="chat-line">录制开始后显示新弹幕</p>
+      </div>
+      <div class="room-foot">
+        <button class="start primary" type="button"><span class="record-dot" aria-hidden="true"></span><span class="start-text">开始录制</span></button>
+        <button class="saved text-button" type="button" hidden>本场文件</button>
+        <button class="note-button text-button" type="button" hidden>补记平台数据</button>
+        <time>00:00:00</time>
+      </div>
+      <p class="help" role="status">打开直播间，确认画面和声音后开始录制。</p>
+    </section>
+  </template>
+  <dialog id="note-dialog">
+    <form id="note-form" autocomplete="off">
+      <h2>补记平台数据</h2>
+      <p>填写直播后台当前显示的数值，留空的项目会跳过。</p>
+      <label for="manual-online">在线人数</label><input id="manual-online" name="online" maxlength="30" placeholder="例如 1280">
+      <label for="manual-likes">点赞</label><input id="manual-likes" name="likes" maxlength="30" placeholder="例如 1.2万">
+      <label for="manual-views">累计观看</label><input id="manual-views" name="views" maxlength="30">
+      <p id="note-error" class="alert" role="alert" hidden></p>
+      <footer><button class="secondary" id="cancel-note" type="button">取消</button><button class="primary" type="submit">记在当前时间</button></footer>
+    </form>
+  </dialog>
+  <script src="dashboard.js"></script>
+</body>
+</html>
