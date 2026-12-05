@@ -21,5 +21,5 @@
 在 macOS 上准备与目标芯片架构匹配的 Electron macOS 发行包（现有应用使用 Electron 45.6.1），解压后运行：
 
 ```sh
-./src/build-mac.sh "/path/to/Electron.app" "./直播录制.app"
+zsh ./src/build-mac.sh "/path/to/Electron.app" "./直播录制.app"
 ```
